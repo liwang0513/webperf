@@ -42,7 +42,7 @@ make recover   # restart the worker
 
 ## Demo Recording
 
-Loom link: TODO
+Loom link: https://www.loom.com/share/2d267795f43c4d308565457c9544a00a
 
 Suggested 5-minute flow:
 

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WebPerf Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">WebPerf</p>
+          <h1>Performance overview</h1>
+        </div>
+        <form id="site-form" class="controls">
+          <label for="site-id">Site</label>
+          <input id="site-id" name="site-id" value="acme">
+          <button type="submit">Refresh</button>
+          <button id="send-event" type="button">Send event</button>
+        </form>
+      </header>
+
+      <section class="status-grid">
+        <div class="panel metric">
+          <span>Queued events</span>
+          <strong id="queue-depth">0</strong>
+        </div>
+        <div class="panel metric">
+          <span>Sampling rate</span>
+          <strong id="sampling-rate">0%</strong>
+        </div>
+        <div class="panel metric">
+          <span>Active experiments</span>
+          <strong id="experiment-count">0</strong>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel">
+          <div class="panel-title">
+            <h2>Top pages</h2>
+            <span>by event volume</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Page</th>
+                <th>Events</th>
+                <th>p95 LCP</th>
+                <th>Last seen</th>
+              </tr>
+            </thead>
+            <tbody id="pages"></tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <h2>p95 trend</h2>
+            <span>latest worker samples</span>
+          </div>
+          <div id="trend" class="trend"></div>
+        </div>
+
+        <div class="panel experiments">
+          <div class="panel-title">
+            <h2>Experiments</h2>
+            <span>SDK config</span>
+          </div>
+          <div id="experiments"></div>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,9 @@
+- targets:
+    - api:8000
+  labels:
+    service: api
+
+- targets:
+    - worker:9100
+  labels:
+    service: worker
